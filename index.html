@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine 💘</title>
+<style>
+  body {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    font-family: Arial, sans-serif;
+    background: #ffe6f2;
+    text-align: center;
+    overflow: hidden;
+  }
+
+  h2 {
+    font-size: 28px;
+    color: #e91e63;
+  }
+
+  #buttons {
+    position: relative;
+    width: 300px;
+    height: 200px;
+    margin-top: 20px;
+  }
+
+  button {
+    padding: 10px 20px;
+    font-size: 16px;
+    cursor: pointer;
+    border: none;
+    border-radius: 10px;
+    transition: all 0.3s ease;
+  }
+
+  #yesBtn {
+    background-color: #ff4081;
+    color: white;
+  }
+
+  #noBtn {
+    position: absolute;
+    background-color: #ff1744;
+    color: white;
+  }
+
+  #message {
+    font-size: 22px;
+    color: #e91e63;
+    margin-top: 20px;
+    display: none;
+  }
+
+  /* Cartoon Hug Container */
+  #hugContainer {
+    margin-top: 20px;
+    width: 200px;
+    height: 200px;
+    display: none;
+    position: relative;
+  }
+
+  /* Cartoon boy and girl */
+  .boy, .girl {
+    position: absolute;
+    width: 80px;
+    height: 120px;
+    border-radius: 20px;
+    background: #ffcc99;
+  }
+
+  .boy {
+    left: 0;
+    bottom: 0;
+    background: #ff9999;
+    animation: hugBoy 2s forwards;
+  }
+
+  .girl {
+    right: 0;
+    bottom: 0;
+    background: #ff66cc;
+    animation: hugGirl 2s forwards;
+  }
+
+  @keyframes hugBoy {
+    0% { left: 0; transform: rotate(0deg); }
+    50% { left: 60px; transform: rotate(10deg); }
+    100% { left: 80px; transform: rotate(0deg); }
+  }
+
+  @keyframes hugGirl {
+    0% { right: 0; transform: rotate(0deg); }
+    50% { right: 60px; transform: rotate(-10deg); }
+    100% { right: 80px; transform: rotate(0deg); }
+  }
+</style>
+</head>
+<body>
+
+<h2>Will you be my Valentine? 💖</h2>
+
+<div id="buttons">
+  <button id="yesBtn">Yes 💕</button>
+  <button id="noBtn">No 💔</button>
+</div>
+
+<div id="message">
+  Now you are my Valentine ❤️<br>
+  I LOVE YOU 💕
+</div>
+
+<div id="hugContainer">
+  <div class="boy"></div>
+  <div class="girl"></div>
+</div>
+
+<audio id="romanticSound" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"></audio>
+
+<script>
+  const noBtn = document.getElementById("noBtn");
+  const container = document.getElementById("buttons");
+
+  // Move NO button
+  noBtn.addEventListener("mouseover", () => {
+    const maxX = container.clientWidth - noBtn.offsetWidth;
+    const maxY = container.clientHeight - noBtn.offsetHeight;
+    noBtn.style.left = Math.random() * maxX + "px";
+    noBtn.style.top = Math.random() * maxY + "px";
+  });
+
+  // YES button click
+  const yesBtn = document.getElementById("yesBtn");
+  yesBtn.addEventListener("click", () => {
+    document.getElementById("message").style.display = "block";
+    document.getElementById("hugContainer").style.display = "block";
+    document.getElementById("romanticSound").play();
+    yesBtn.style.display = "none";
+    noBtn.style.display = "none";
+  });
+</script>
+
+</body>
+</html>
